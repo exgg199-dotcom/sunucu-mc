@@ -11,6 +11,17 @@ Paper **26.3** tabanlı, 7/24 açık kalacak şekilde ayarlanmış bir Minecraft
 - **Sürüm desteği**: ViaVersion + ViaBackwards + ViaRewind sayesinde **1.7.10 / 1.8'den 1.21.x'e kadar
   tüm sürümler** (ve daha yeni 26.x istemcileri) aynı sunucuya girebilir.
 
+## ⚡ Hızlı başlangıç (Ubuntu — PC veya VPS)
+
+```bash
+git clone https://github.com/exgg199-dotcom/sunucu-mc.git && cd sunucu-mc
+bash UBUNTU-BASLAT.sh
+screen -r playit     # linke tıkla, playit.gg'de "Minecraft Java" tüneli oluştur, adresi al (çıkış: Ctrl+A, D)
+```
+
+Minecraft'ta (iPhone'daki Java launcher dahil) playit adresine **ilk sen gir** → `/register <şifre> <şifre>` → OP.
+Konsol: `screen -r mc`. Sunucu çökerse kendini yeniden başlatır.
+
 ## ⚡ Hızlı başlangıç (Windows — kendi bilgisayarında aç)
 
 1. Bu repoyu indir: GitHub'da **Code → Download ZIP**, sonra ZIP'i bir klasöre çıkar.

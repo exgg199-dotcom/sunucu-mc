@@ -31,7 +31,9 @@ for slug in viaversion viabackwards viarewind authmereloaded packetevents luckpe
 done
 [ -f plugins/essentialsx.jar ] || curl -fsSL -o plugins/essentialsx.jar \
   https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
-cp ../build/plugins/*.jar plugins/ 2>/dev/null || echo "!! Önce ./scripts/build-plugins.sh çalıştırın"
+cp ../build/plugins/*.jar plugins/ 2>/dev/null || cp ../hazir-eklentiler/*.jar plugins/
+
+[ "${SADECE_HAZIRLA:-0}" = "1" ] && exit 0
 
 while true; do
   java -Xms"$MEMORY" -Xmx"$MEMORY" -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 \
