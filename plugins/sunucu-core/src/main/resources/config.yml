@@ -4,6 +4,12 @@ smp-world: world
 # Skyblock'a gitmek için oyuncu adına çalıştırılacak komut (BentoBox / BSkyBlock)
 skyblock-command: "island go"
 
+# Sunucuya giren İLK oyuncu otomatik OP (sunucu sahibi) olur. Sadece bir kez çalışır,
+# sonra kendini kapatır ve sahibin adını aşağıya yazar. Sunucuyu açar açmaz ilk sen gir!
+first-join-op:
+  enabled: true
+  owner: ""
+
 welcome:
   - "&8&m                                        "
   - "&6&lSUNUCU &7'ya hoş geldin, &e%player%&7!"

@@ -8,6 +8,11 @@ MEMORY="${MEMORY:-4G}"
 mkdir -p data/plugins && cd data
 
 echo "eula=true" > eula.txt
+# 26.x varsayılan olarak whitelist açık geliyor - herkes girebilsin
+[ -f server.properties ] && sed -i "s/^white-list=true/white-list=false/" server.properties
+if [ ! -f server.properties ]; then
+  printf "online-mode=false\nwhite-list=false\nenforce-secure-profile=false\nmotd=SUNUCU - SMP | Skyblock\nmax-players=100\nspawn-protection=0\n" > server.properties
+fi
 
 if [ ! -f paper.jar ]; then
   echo ">> Paper $VERSION indiriliyor..."
@@ -17,7 +22,7 @@ if [ ! -f paper.jar ]; then
 fi
 
 # Modrinth eklentileri (yoksa indir)
-for slug in viaversion viabackwards viarewind luckperms bentobox bskyblock worldedit worldguard chunky; do
+for slug in viaversion viabackwards viarewind authmereloaded packetevents luckperms bentobox bskyblock worldedit worldguard chunky; do
   if ! ls plugins | grep -qi "^$slug"; then
     url=$(curl -fsSL "https://api.modrinth.com/v2/project/$slug/version?loaders=%5B%22paper%22%5D&game_versions=%5B%22$VERSION%22%5D" \
           | python3 -c 'import sys,json;d=json.load(sys.stdin);print(d[0]["files"][0]["url"] if d else "")')

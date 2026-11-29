@@ -26,7 +26,8 @@ services:
       # --- Genel ayarlar ---
       MOTD: "${MOTD:-§6§lSUNUCU §8» §aSMP §7| §bSkyblock §8» §e1.8 - 1.21+}"
       MAX_PLAYERS: "${MAX_PLAYERS:-100}"
-      ONLINE_MODE: "${ONLINE_MODE:-true}"
+      # false = crack + premium herkes girer (AuthMe ile şifre korumalı)
+      ONLINE_MODE: "${ONLINE_MODE:-false}"
       DIFFICULTY: normal
       MODE: survival
       PVP: "true"
@@ -35,6 +36,7 @@ services:
       SPAWN_PROTECTION: "0"
       ENABLE_COMMAND_BLOCK: "false"
       OPS: "${OPS:-}"
+      ENABLE_WHITELIST: "false"          # 26.x varsayılanı açık - herkes girebilsin
       ENFORCE_SECURE_PROFILE: "false"   # eski sürüm (Via) oyuncuları sohbet edebilsin
       ENABLE_AUTOPAUSE: "false"         # boşken bile kapanmasın / duraklamasın
       ENABLE_ROLLING_LOGS: "true"
@@ -49,6 +51,8 @@ services:
         viaversion
         viabackwards
         viarewind
+        authmereloaded
+        packetevents
         luckperms
         bentobox
         bskyblock
@@ -65,6 +69,17 @@ services:
       - ./build/plugins:/plugins:ro
       # Sunucu & eklenti ayarları - her açılışta /data içine kopyalanır
       - ./config:/config:ro
+
+  # playit.gg tüneli: modem/port ayarı yapmadan, farklı internetlerdeki herkes bağlanabilir.
+  # Kullanmak için .env içine PLAYIT_SECRET_KEY yazın (README'de anlatılıyor).
+  playit:
+    image: ghcr.io/playit-cloud/playit-agent:1.0.8
+    container_name: playit
+    profiles: ["playit"]
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SECRET_KEY: "${PLAYIT_SECRET_KEY:-}"
 
   backup:
     image: itzg/mc-backup

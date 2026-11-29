@@ -6,13 +6,33 @@ Paper **26.3** tabanlı, 7/24 açık kalacak şekilde ayarlanmış bir Minecraft
 - **Skyblock**: BentoBox + BSkyBlock. `/skyblock` (veya `/is`) ile ada kurulur.
 - **Mod menüsü**: `/menu` ile SMP / Skyblock arasında seçim.
 - **KalkanAC**: bu repoda yazılmış, sunucuya özel anticheat.
+- **Crack + premium**: herkes girebilir; **AuthMe** ile her oyuncu `/register` ile şifre koyar.
+- **İlk giren OP**: sunucuya ilk giren oyuncu otomatik sunucu sahibi olur ve şifre koyunca OP alır.
 - **Sürüm desteği**: ViaVersion + ViaBackwards + ViaRewind sayesinde **1.7.10 / 1.8'den 1.21.x'e kadar
   tüm sürümler** (ve daha yeni 26.x istemcileri) aynı sunucuya girebilir.
+
+## ⚡ Hızlı başlangıç (Windows — kendi bilgisayarında aç)
+
+1. Bu repoyu indir: GitHub'da **Code → Download ZIP**, sonra ZIP'i bir klasöre çıkar.
+2. **`SUNUCUYU-BASLAT.bat`** dosyasına çift tıkla. İlk açılış birkaç dakika sürer:
+   Java 25, Paper sunucusu, tüm eklentiler ve playit.gg kendiliğinden iner. Kurulum gerekmez.
+3. Açılan **playit** penceresinde bir link çıkar → tıkla, playit.gg'ye ücretsiz giriş yap,
+   ajanı onayla, **"Minecraft Java"** tipinde tünel oluştur (yerel adres `127.0.0.1:25565`).
+   Sana `ornek-isim.joinmc.link` gibi bir adres verilir.
+4. **İlk sen gir!** Minecraft'ı aç → Çok Oyunculu → sunucu adresi:
+   - aynı bilgisayardan: `localhost`
+   - arkadaşların (farklı internet / şehir fark etmez): playit'in verdiği adres
+5. Oyunda `/register <şifre> <şifre>` yaz → **OP sana verilir** ve sunucunun sahibi olursun.
+
+Sunucu bilgisayar açık olduğu sürece açık kalır; çökerse kendini 10 sn içinde yeniden başlatır.
+Bilgisayar kapalıyken de açık kalsın istersen aşağıdaki VPS kurulumunu kullan.
 
 ## Klasör yapısı
 
 ```
-docker-compose.yml        Sunucu + otomatik yedekleme (Docker)
+SUNUCUYU-BASLAT.bat       Windows tek tık başlatıcı (windows/baslat.ps1'i çalıştırır)
+hazir-eklentiler/         Derlenmiş KalkanAC + SunucuCore jar'ları
+docker-compose.yml        Sunucu + playit tüneli + otomatik yedekleme (Docker)
 .env.example              RAM, port, OP, RCON şifresi ayarları
 scripts/
   start.sh                Eklentileri derler ve sunucuyu başlatır
@@ -51,6 +71,10 @@ sudo systemctl daemon-reload && sudo systemctl enable minecraft
 Güvenlik duvarında **25565/TCP** portunu açın (`sudo ufw allow 25565/tcp`, bulut sağlayıcının
 panelinde de açmayı unutmayın). Oyuncular `VPS_IP:25565` ile bağlanır.
 
+Port açamıyorsan (ev interneti, CGNAT vb.) **playit.gg** kullan: playit.gg'de hesap aç →
+"Add agent" → Docker seç → verilen **secret key**'i `.env` içindeki `PLAYIT_SECRET_KEY=` satırına yaz
+→ `./scripts/start.sh`. Tünel adresini playit.gg panelinde görürsün.
+
 ### 7/24 açık kalma nasıl sağlanıyor?
 
 | Durum | Ne olur |
@@ -75,7 +99,8 @@ docker exec mc rcon-cli "op Oyuncu" # tek komut
 | Eklenti | Görev |
 |---|---|
 | **KalkanAC** (bizim) | Anticheat |
-| **SunucuCore** (bizim) | `/smp`, `/skyblock`, `/menu`, hoş geldin mesajı |
+| **SunucuCore** (bizim) | `/smp`, `/skyblock`, `/menu`, hoş geldin mesajı, ilk girene OP |
+| AuthMe Reloaded + PacketEvents | Crack oyuncular için `/register` – `/login` şifre sistemi |
 | BentoBox + BSkyBlock | Skyblock adaları (`/is`, `/is team`, `/is settings`...) |
 | ViaVersion / ViaBackwards / ViaRewind | 1.7.10 – 1.21.x ve üstü istemci desteği |
 | EssentialsX | `/home`, `/tpa`, `/warp`, `/msg`, kitler, ekonomi |
@@ -130,7 +155,8 @@ Paper 26.3 üzerinde tüm eklentilerle açılıp bot istemcilerle denendi:
 
 - Normal koşma / zıplama / vuruş → **hiç uyarı yok**
 - Speed, Fly, süzülme, NoFall, Reach, KillAura, AutoClicker → **hepsi yakalandı**
-- 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.4 istemcileri → **bağlandı**
+- 1.8.8, 1.12.2, 1.16.5, 1.20.4, 1.21.1 istemcileri → **bağlandı**, crack hesapla `/register` ve `/login` çalıştı
+- İlk giren oyuncu OP aldı, ikinci oyuncu almadı, yanlış şifreyle giren atıldı
 
 ## Eklentileri derleme
 
@@ -138,8 +164,15 @@ Java 25 + Maven ile: `cd plugins && mvn package`
 (veya sadece `./scripts/build-plugins.sh` — Java yoksa Docker ile derler).
 GitHub Actions her push'ta otomatik derler, jar'lar "Actions → eklentiler" altında indirilebilir.
 
-## Önemli: premium / crack
+## Crack / premium ve ilk giren OP
 
-`.env` içinde `ONLINE_MODE=true` sadece orijinal hesapların girmesine izin verir (önerilen).
-Crack oyuncuları da almak isterseniz `ONLINE_MODE=false` yapın **ve mutlaka** bir giriş eklentisi
-(ör. AuthMe / nLogin) ekleyin; yoksa herkes başkasının adıyla (OP dahil) girebilir.
+Varsayılan olarak `online-mode=false`: crack ve premium herkes girer. AuthMe her oyuncudan
+`/register <şifre> <şifre>` ister, sonraki girişlerde `/login <şifre>`. Yanlış şifre girilirse oyuncu atılır,
+yani kimse başkasının adıyla giremez. Sadece premium istersen `.env` içinde `ONLINE_MODE=true` yap.
+
+**İlk giren OP:** sunucuya ilk bağlanan oyuncu sahip olarak kaydedilir (`plugins/SunucuCore/config.yml`
+→ `first-join-op.owner`) ve şifresini koyunca OP alır. Bu sadece bir kez olur, sonraki herkes normal
+oyuncudur. Sunucuyu açar açmaz ilk sen gir. Sahibi değiştirmek için `owner: ""` ve `enabled: true` yapıp
+sunucuyu yeniden başlat; ya da konsoldan `op <isim>`.
+
+> Not: 26.x sürümünde whitelist varsayılan olarak açık geliyor; bu kurulum onu otomatik kapatır.

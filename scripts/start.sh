@@ -10,7 +10,12 @@ if [ ! -f .env ]; then
 fi
 
 ./scripts/build-plugins.sh
-docker compose up -d
+if grep -qE '^PLAYIT_SECRET_KEY=.+' .env; then
+  docker compose --profile playit up -d
+  echo ">> playit.gg tüneli açık - adresi https://playit.gg/account/tunnels sayfasında görürsün."
+else
+  docker compose up -d
+fi
 echo
 echo ">> Sunucu açılıyor. Loglar: docker compose logs -f mc"
 echo ">> Bağlanmak için: <sunucu-ip>:$(grep -E '^SERVER_PORT=' .env | cut -d= -f2 || echo 25565)"

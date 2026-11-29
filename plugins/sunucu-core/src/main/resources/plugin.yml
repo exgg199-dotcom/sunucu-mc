@@ -3,7 +3,7 @@ version: '${project.version}'
 main: com.sunucu.core.SunucuCore
 api-version: '26.3'
 description: SMP / Skyblock geçişleri ve sunucu genel komutları
-softdepend: [BentoBox]
+softdepend: [BentoBox, AuthMe]
 
 commands:
   smp:
