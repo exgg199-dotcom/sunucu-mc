@@ -1,0 +1,3 @@
+Bu klasöre koyduğunuz dosyalar her açılışta sunucu klasörüne (data/) kopyalanır.
+Örnek: config/plugins/KalkanAC/config.yml  ->  data/plugins/KalkanAC/config.yml
+       config/server-icon.png             ->  data/server-icon.png (64x64 sunucu simgesi)

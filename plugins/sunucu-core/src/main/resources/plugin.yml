@@ -1,0 +1,17 @@
+name: SunucuCore
+version: '${project.version}'
+main: com.sunucu.core.SunucuCore
+api-version: '26.3'
+description: SMP / Skyblock geçişleri ve sunucu genel komutları
+softdepend: [BentoBox]
+
+commands:
+  smp:
+    description: SMP dünyasına git
+    aliases: [survival]
+  skyblock:
+    description: Skyblock adana git (yoksa oluştur)
+    aliases: [sb]
+  menu:
+    description: Mod seçim menüsü
+    aliases: [modlar, oyunlar]

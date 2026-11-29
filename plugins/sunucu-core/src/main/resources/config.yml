@@ -1,0 +1,13 @@
+# SunucuCore ayarları
+# SMP için kullanılacak dünya (server.properties içindeki level-name)
+smp-world: world
+# Skyblock'a gitmek için oyuncu adına çalıştırılacak komut (BentoBox / BSkyBlock)
+skyblock-command: "island go"
+
+welcome:
+  - "&8&m                                        "
+  - "&6&lSUNUCU &7'ya hoş geldin, &e%player%&7!"
+  - "&a/smp &7- Survival SMP dünyası"
+  - "&b/skyblock &7- Kendi adanı kur"
+  - "&d/menu &7- Mod seçim menüsü"
+  - "&8&m                                        "

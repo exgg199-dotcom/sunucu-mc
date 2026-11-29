@@ -1,0 +1,11 @@
+# Sunucu çalışma verileri
+data/
+backups/
+build/
+.env
+
+# Maven
+target/
+*.class
+.idea/
+*.iml

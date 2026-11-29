@@ -1,0 +1,26 @@
+name: KalkanAC
+version: '${project.version}'
+main: com.sunucu.kalkan.KalkanAC
+api-version: '26.3'
+description: Sunucuya özel hafif anticheat
+authors: [Sunucu]
+
+commands:
+  kalkan:
+    description: KalkanAC yönetim komutu
+    aliases: [ac, anticheat]
+    usage: /kalkan <alerts|info|reset|reload>
+    permission: kalkan.admin
+
+permissions:
+  kalkan.admin:
+    description: KalkanAC komutlarını kullanma
+    default: op
+    children:
+      kalkan.alerts: true
+  kalkan.alerts:
+    description: Hile uyarılarını görme
+    default: op
+  kalkan.bypass:
+    description: Tüm kontrollerden muaf olma
+    default: false

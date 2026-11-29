@@ -1,0 +1,95 @@
+# =============================================
+#  KalkanAC - sunucuya özel anticheat ayarları
+# =============================================
+# Her kontrolün bir "VL" (ihlal seviyesi) puanı vardır.
+# Oyuncu bir kontrole takıldıkça VL artar, zamanla azalır (decay).
+# VL "punish-vl" değerine ulaşınca "punish-command" çalışır.
+# Komutlarda %player% = oyuncu adı, %check% = kontrol adı, %vl% = seviye
+
+prefix: "&8[&cKalkan&8] &7"
+
+# Ayrıntılı log (sadece ayar/test yaparken açın, çok log üretir)
+debug: false
+
+alerts:
+  # Uyarı mesajı (kalkan.alerts yetkisi olanlara gider)
+  format: "&c%player% &7şüpheli: &f%check% &8(&e%detail%&8) &7VL: &c%vl%"
+  # Aynı oyuncu+kontrol için en az kaç ms arayla uyarı gönderilsin (spam önleme)
+  cooldown-ms: 1000
+  # İhlalleri plugins/KalkanAC/violations.log dosyasına yaz
+  log-to-file: true
+
+# Her X saniyede bir tüm VL'ler bu oranla azalır
+decay:
+  interval-seconds: 20
+  amount: 1.0
+
+# Ping bu değerin üstündeyse hareket kontrolleri daha toleranslı olur
+lag:
+  high-ping-ms: 250
+
+checks:
+  speed:
+    enabled: true
+    setback: true
+    # Taban limitlere eklenen tolerans (blok/tik)
+    tolerance: 0.03
+    buffer: 4
+    punish-vl: 40
+    punish-command: "kick %player% KalkanAC: Hız hilesi (%check%)"
+
+  fly:
+    enabled: true
+    setback: true
+    # Havada süzülme sayılmadan önce kaç tik bekleme
+    max-hover-ticks: 5
+    buffer: 3
+    punish-vl: 30
+    punish-command: "kick %player% KalkanAC: Uçma hilesi (%check%)"
+
+  nofall:
+    enabled: true
+    buffer: 4
+    punish-vl: 25
+    punish-command: "kick %player% KalkanAC: NoFall (%check%)"
+
+  reach:
+    enabled: true
+    # Vanilla saldırı menziline eklenen tolerans (blok)
+    tolerance: 0.35
+    # Her 100ms ping için eklenecek ek tolerans
+    ping-compensation-per-100ms: 0.10
+    cancel-hit: true
+    punish-vl: 20
+    punish-command: "kick %player% KalkanAC: Reach (%check%)"
+
+  killaura:
+    enabled: true
+    # Oyuncunun bakış yönü ile hedef arasındaki en büyük açı (derece)
+    max-angle: 70
+    # Aynı tik içinde birden çok farklı hedefe vurma
+    multi-aura: true
+    cancel-hit: true
+    punish-vl: 20
+    punish-command: "kick %player% KalkanAC: KillAura (%check%)"
+
+  autoclicker:
+    enabled: true
+    max-cps: 22
+    # Tıklama aralıklarının standart sapması bu ms altındaysa (robot gibi düzgün) şüpheli
+    min-deviation-ms: 6.0
+    punish-vl: 30
+    punish-command: "kick %player% KalkanAC: AutoClicker (%check%)"
+
+  fastplace:
+    enabled: true
+    max-per-second: 14
+    punish-vl: 30
+    punish-command: "kick %player% KalkanAC: FastPlace (%check%)"
+
+  fastbreak:
+    enabled: true
+    # Beklenen kırma süresinin en az bu oranı geçmeli (0.7 = %70)
+    min-ratio: 0.70
+    punish-vl: 25
+    punish-command: "kick %player% KalkanAC: FastBreak (%check%)"

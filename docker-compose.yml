@@ -1,0 +1,84 @@
+# =====================================================================
+#  SUNUCU - Minecraft Java (Paper) : SMP + Skyblock + KalkanAC
+#  Başlat:   ./scripts/start.sh      (eklentileri derler + sunucuyu açar)
+#  Konsol:   docker attach mc        (çıkış: Ctrl+P, Ctrl+Q)
+#  Komut:    docker exec mc rcon-cli "say merhaba"
+# =====================================================================
+services:
+  mc:
+    image: itzg/minecraft-server:java25
+    container_name: mc
+    # Çökme / sunucu yeniden başlatma sonrası otomatik açılır -> 7/24 açık
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "${SERVER_PORT:-25565}:25565"
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "26.3"
+      MEMORY: "${MEMORY:-4G}"
+      USE_AIKAR_FLAGS: "true"
+      JVM_OPTS: "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"
+      TZ: Europe/Istanbul
+
+      # --- Genel ayarlar ---
+      MOTD: "${MOTD:-§6§lSUNUCU §8» §aSMP §7| §bSkyblock §8» §e1.8 - 1.21+}"
+      MAX_PLAYERS: "${MAX_PLAYERS:-100}"
+      ONLINE_MODE: "${ONLINE_MODE:-true}"
+      DIFFICULTY: normal
+      MODE: survival
+      PVP: "true"
+      VIEW_DISTANCE: "10"
+      SIMULATION_DISTANCE: "8"
+      SPAWN_PROTECTION: "0"
+      ENABLE_COMMAND_BLOCK: "false"
+      OPS: "${OPS:-}"
+      ENFORCE_SECURE_PROFILE: "false"   # eski sürüm (Via) oyuncuları sohbet edebilsin
+      ENABLE_AUTOPAUSE: "false"         # boşken bile kapanmasın / duraklamasın
+      ENABLE_ROLLING_LOGS: "true"
+
+      # --- RCON (yedekleme servisi kullanıyor) ---
+      ENABLE_RCON: "true"
+      RCON_PASSWORD: "${RCON_PASSWORD:?RCON_PASSWORD .env dosyasında ayarlanmalı}"
+
+      # --- Hazır eklentiler (Modrinth'ten otomatik indirilir/güncellenir) ---
+      #  viaversion + viabackwards + viarewind => 1.7.10/1.8 ... 1.21.x ve daha yeni istemciler girebilir
+      MODRINTH_PROJECTS: |
+        viaversion
+        viabackwards
+        viarewind
+        luckperms
+        bentobox
+        bskyblock
+        worldedit
+        worldguard
+        chunky
+      MODRINTH_ALLOWED_VERSION_TYPE: beta
+      # Modrinth'te 26.3 etiketi olmayan eklentiler doğrudan link ile
+      PLUGINS: |
+        https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
+    volumes:
+      - ./data:/data
+      # Kendi eklentilerimiz (KalkanAC, SunucuCore) - scripts/build-plugins.sh buraya koyar
+      - ./build/plugins:/plugins:ro
+      # Sunucu & eklenti ayarları - her açılışta /data içine kopyalanır
+      - ./config:/config:ro
+
+  backup:
+    image: itzg/mc-backup
+    container_name: mc-backup
+    restart: unless-stopped
+    depends_on:
+      - mc
+    environment:
+      BACKUP_INTERVAL: "${BACKUP_INTERVAL:-6h}"
+      PRUNE_BACKUPS_DAYS: "7"
+      INITIAL_DELAY: "5m"
+      RCON_HOST: mc
+      RCON_PASSWORD: "${RCON_PASSWORD}"
+      TZ: Europe/Istanbul
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
