@@ -37,9 +37,16 @@ RAM=$(( TOTAL_GB / 2 )); [ "$RAM" -lt 2 ] && RAM=2; [ "$RAM" -gt 6 ] && RAM=6
 
 screen -S mc -X quit >/dev/null 2>&1 || true
 MEMORY="${RAM}G" screen -dmS mc bash -c "MEMORY=${RAM}G '$ROOT/scripts/run-without-docker.sh'"
-if [ -x data/playit ]; then
+# playit 2.x Linux ajanı bir "secret key" ister: playit.gg -> Agents -> Add Agent ile alınır.
+# Key'i ya komuta ver (bash UBUNTU-BASLAT.sh <KEY>) ya da playit-secret.txt dosyasına yaz.
+PLAYIT_KEY="${1:-${PLAYIT_SECRET_KEY:-}}"
+[ -z "$PLAYIT_KEY" ] && [ -f playit-secret.txt ] && PLAYIT_KEY="$(tr -d ' \r\n' < playit-secret.txt)"
+PLAYIT_ON=0
+if [ -x data/playit ] && [ -n "$PLAYIT_KEY" ]; then
+  echo "$PLAYIT_KEY" > playit-secret.txt && chmod 600 playit-secret.txt
   screen -S playit -X quit >/dev/null 2>&1 || true
-  screen -dmS playit bash -c "cd '$ROOT/data' && ./playit"
+  screen -dmS playit bash -c "cd '$ROOT/data' && ./playit --secret \"\$(cat '$ROOT/playit-secret.txt')\" -l '$ROOT/data/playit.log'"
+  PLAYIT_ON=1
 fi
 
 cat <<MSG
@@ -47,10 +54,11 @@ cat <<MSG
 =================================================================
  Sunucu arka planda açılıyor (${RAM} GB RAM). İlk açılış ~1 dk sürer.
 
- 1) playit tüneli:  screen -r playit
-    Ekrandaki linke tıkla -> playit.gg'ye giriş yap -> ajanı onayla
-    -> "Minecraft Java" tüneli oluştur (yerel: 127.0.0.1:25565)
-    -> verilen adresi (xxx.joinmc.link) not al. Çıkış: Ctrl+A sonra D
+ 1) playit tüneli: $( [ "$PLAYIT_ON" = 1 ] && echo "AÇIK" || echo "KAPALI - secret key verilmedi" )
+    - https://playit.gg -> giriş yap -> Agents -> "Add Agent" -> çıkan secret key'i kopyala
+    - bash UBUNTU-BASLAT.sh <SECRET_KEY>   (bir kere yeter, sonra kaydedilir)
+    - playit.gg -> Tunnels -> "Minecraft Java" tüneli, yerel adres 127.0.0.1:25565
+      -> verilen adresi (xxx.joinmc.link) not al
  2) Minecraft'ta (iPhone dahil) bu adrese İLK SEN GİR,
     /register <şifre> <şifre> yaz -> OP sana verilir.
 

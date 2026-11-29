@@ -15,9 +15,12 @@ Paper **26.3** tabanlı, 7/24 açık kalacak şekilde ayarlanmış bir Minecraft
 
 ```bash
 git clone https://github.com/exgg199-dotcom/sunucu-mc.git && cd sunucu-mc
-bash UBUNTU-BASLAT.sh
-screen -r playit     # linke tıkla, playit.gg'de "Minecraft Java" tüneli oluştur, adresi al (çıkış: Ctrl+A, D)
+bash UBUNTU-BASLAT.sh <PLAYIT_SECRET_KEY>
 ```
+
+`<PLAYIT_SECRET_KEY>`: playit.gg'ye ücretsiz giriş yap → **Agents → Add Agent** → çıkan secret key.
+Sonra playit.gg → **Tunnels** → "Minecraft Java" tüneli oluştur (yerel adres `127.0.0.1:25565`) ve
+`xxx.joinmc.link` gibi adresi al. Key bir kere verilince `playit-secret.txt` içine kaydedilir.
 
 Minecraft'ta (iPhone'daki Java launcher dahil) playit adresine **ilk sen gir** → `/register <şifre> <şifre>` → OP.
 Konsol: `screen -r mc`. Sunucu çökerse kendini yeniden başlatır.
