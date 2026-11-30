@@ -3,8 +3,7 @@ package com.sunucu.kalkan.check.movement;
 import com.sunucu.kalkan.KalkanAC;
 import com.sunucu.kalkan.check.Check;
 import com.sunucu.kalkan.data.PlayerData;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
+import com.sunucu.kalkan.util.Attributes;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerMoveEvent;
 
@@ -47,8 +46,7 @@ public final class SpeedCheck extends Check {
             limit = 0.40;           // havada / iniş sonrası
         }
 
-        AttributeInstance attr = player.getAttribute(Attribute.MOVEMENT_SPEED);
-        double attrValue = attr != null ? attr.getValue() : 0.1;
+        double attrValue = Attributes.value(player, Attributes.MOVEMENT_SPEED, 0.1);
         limit *= Math.max(1.0, attrValue / SPRINT_ATTRIBUTE);
 
         if (ctx.onIce() || PlayerData.since(data.lastIce, 1500)) limit *= 2.4;

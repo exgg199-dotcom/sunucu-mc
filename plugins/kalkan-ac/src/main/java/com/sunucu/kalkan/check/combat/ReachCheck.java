@@ -3,8 +3,7 @@ package com.sunucu.kalkan.check.combat;
 import com.sunucu.kalkan.KalkanAC;
 import com.sunucu.kalkan.check.Check;
 import com.sunucu.kalkan.data.PlayerData;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
+import com.sunucu.kalkan.util.Attributes;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -39,8 +38,7 @@ public final class ReachCheck extends Check implements Listener {
         Vector eye = player.getEyeLocation().toVector();
         double distance = distanceToBox(eye, target.getBoundingBox());
 
-        AttributeInstance range = player.getAttribute(Attribute.ENTITY_INTERACTION_RANGE);
-        double max = (range != null ? range.getValue() : 3.0) + tolerance;
+        double max = Attributes.value(player, Attributes.INTERACTION_RANGE, 3.0) + tolerance;
         max += Math.min(0.6, player.getPing() / 100.0 * pingComp);
         if (target instanceof Player targetPlayer) {
             PlayerData td = plugin.data().get(targetPlayer);

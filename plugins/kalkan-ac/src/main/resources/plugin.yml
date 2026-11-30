@@ -1,7 +1,7 @@
 name: KalkanAC
 version: '${project.version}'
 main: com.sunucu.kalkan.KalkanAC
-api-version: '26.3'
+api-version: '1.21'
 description: Sunucuya özel hafif anticheat
 authors: [Sunucu]
 
